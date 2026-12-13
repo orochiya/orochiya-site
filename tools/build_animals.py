@@ -24,6 +24,8 @@ ANIMAL_CSS = '''.animals{display:grid;grid-template-columns:repeat(auto-fill,min
 .animal .price{margin-top:auto;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
 .animal .price span{display:block;font-size:13px;font-weight:600}
 .animal.hold{opacity:.75}
+.animal.sold{opacity:.55}
+.animal .tag.sold{background:#555}
 .animal .tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:3px;background:var(--accent-dark);color:var(--text)}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}
 .cat{display:block;position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);color:var(--text);text-decoration:none}
@@ -69,15 +71,18 @@ def card(a):
     subh = f'<small>{sub}</small>' if sub else ''
     price = a['price']
     priceh = ''.join(f'<span>{esc(p)}</span>' for p in price) if isinstance(price, list) else esc(price)
-    hold = a.get('status') == 'hold'
-    tag = '<span class="tag">商談中</span>' if hold else ''
+    st = a.get('status', '')
+    hold = st == 'hold'
+    sold = st == 'sold'
+    tag = ('<span class="tag">商談中</span>' if hold
+           else '<span class="tag sold">Sold out</span>' if sold else '')
     ph = ''
     if a['photos']:
         srcs = [IMG + p for p in a['photos']]
         ph = (f'<button type="button" class="ph" data-srcs="{",".join(srcs)}" aria-label="{alt}の次の写真">'
               f'<img class="main" src="{srcs[0]}" alt="{alt}" loading="lazy" width="600" height="600">'
               f'<span class="count">1/{len(srcs)}</span></button>')
-    cls = 'animal hold' if hold else 'animal'
+    cls = 'animal hold' if hold else 'animal sold' if sold else 'animal'
     return (f'        <li class="{cls}">\n          {ph}\n'
             f'          <div class="body">{tag}<div class="name">{name}{subh}</div><div class="price">{priceh}</div></div>\n'
             f'        </li>')

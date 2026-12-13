@@ -68,6 +68,8 @@ h3{font-size:16px;color:var(--accent);letter-spacing:.08em;margin:32px 0 12px;pa
 .animal .price{margin-top:auto;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
 .animal .price span{display:block;font-size:13px;font-weight:600}
 .animal.hold{opacity:.75}
+.animal.sold{opacity:.55}
+.animal .tag.sold{background:#555}
 .animal .tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:3px;background:var(--accent-dark);color:var(--text)}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}
 .cat{display:block;position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);color:var(--text);text-decoration:none}
@@ -132,6 +134,12 @@ dl.info dd{margin:0}
   color:#f5e000;opacity:1;letter-spacing:.01em;white-space:nowrap;pointer-events:none;z-index:0}
 #levechi .wrap{position:relative;z-index:1}
 @media (max-width:640px){#levechi{padding-top:128px}#levechi::before{top:28px;font-size:22vw;opacity:1}}
+.lev-types{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lev-types a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 10px;text-align:center;font-weight:600;font-size:15px;line-height:1.5;color:var(--text);text-decoration:none}
+.lev-types a:hover{border-color:var(--accent)}
+.lev-types a::after{content:"詳細 →";display:block;color:var(--accent);font-size:12px;font-weight:600;margin-top:4px}
+.lev-types small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:2px}
+@media (max-width:640px){.lev-types{grid-template-columns:repeat(2,1fr)}.lev-types a{font-size:14px}}
 .lev-head{margin-bottom:32px}
 .lev-head .lead{margin:0}
 .lev-data{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
