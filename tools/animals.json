@@ -32,8 +32,9 @@
     {
       "id": "gecko",
       "name": "ヤモリ",
-      "cover": "",
+      "cover": "leopard-snow-blacknight-1.jpg",
       "animals": [
+        {"name": "レオパードゲッコー", "sub": "スノーブラックナイト ♀", "price": "39,800円", "photos": ["leopard-snow-blacknight-1.jpg", "leopard-snow-blacknight-2.jpg", "leopard-snow-blacknight-3.jpg"]},
         {"name": "レオパードゲッコー", "sub": "ベルエニグマ", "price": "13,000円", "photos": [], "status": "sold"}
       ]
     },
